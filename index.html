@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParentTeacher Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN: visible first -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+  <h1><i class="fa-solid fa-people-roof"></i> ParentTeacher Connect</h1>
+  <p class="muted" id="auth-subtitle">Sign in to continue</p>
+
+  <form id="login-form">
+    <label for="login-email">Email</label>
+    <input type="email" id="login-email" required>
+    <label for="login-password">Password</label>
+    <input type="password" id="login-password" required>
+    <button type="submit" class="btn">Login</button>
+  </form>
+
+  <form id="register-form" class="hidden">
+    <label for="reg-role">I am a</label>
+    <select id="reg-role">
+      <option value="parent">Parent</option>
+      <option value="teacher">Teacher</option>
+    </select>
+    <label for="reg-name">Full name</label>
+    <input id="reg-name" required>
+    <label for="reg-email">Email</label>
+    <input type="email" id="reg-email" required>
+    <label for="reg-phone">Phone</label>
+    <input type="tel" id="reg-phone" required>
+    <label for="reg-password">Password (minimum 6 characters)</label>
+    <input type="password" id="reg-password" minlength="6" required>
+
+    <div id="reg-parent-fields">
+      <label for="reg-child">Child name</label>
+      <input id="reg-child">
+      <label for="reg-class">Child class (1-12)</label>
+      <input type="number" id="reg-class" min="1" max="12">
+      <label for="reg-section">Section</label>
+      <select id="reg-section"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+    </div>
+
+    <div id="reg-teacher-fields" class="hidden">
+      <label for="reg-subject">Subject</label>
+      <input id="reg-subject">
+      <label for="reg-assigned">Class assigned (example: 5-A)</label>
+      <input id="reg-assigned">
+      <label for="reg-availability">Availability (example: Mon-Fri 9 AM - 3 PM)</label>
+      <input id="reg-availability">
+    </div>
+    <button type="submit" class="btn">Create account</button>
+  </form>
+
+  <p class="auth-switch"><a href="#" id="auth-toggle">New here? Create an account</a></p>
+  <p class="demo-hint">Demo logins: parent@demo.com / parent123, teacher@demo.com / teacher123, admin@demo.com / admin123</p>
+</div>
+  </section>
+
+  <!-- APP: hidden until login succeeds -->
+  <div id="app" class="hidden">
+<nav class="navbar">
+  <div class="brand"><i class="fa-solid fa-people-roof"></i> ParentTeacher Connect</div>
+    
+      <ul class="nav-links" id="nav-links">
+        <!-- data-role says who may see this link -->
+        <li><a href="#dashboard" data-role="parent teacher admin"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+        <li><a href="#parents" data-role="admin"><i class="fa-solid fa-users"></i> Parents</a></li>
+        <li><a href="#teachers" data-role="admin"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a></li>
+        <li><a href="#students" data-role="parent teacher admin"><i class="fa-solid fa-user-graduate"></i> Students</a></li>
+        <li><a href="#messages" data-role="parent teacher admin"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+        <li><a href="#academic" data-role="parent teacher admin"><i class="fa-solid fa-book-open"></i> Academic</a></li>
+        <li><a href="#attendance" data-role="parent teacher admin"><i class="fa-solid fa-calendar-check"></i> Attendance</a></li>
+        <li><a href="#fees" data-role="parent admin"><i class="fa-solid fa-indian-rupee-sign"></i> Fees</a></li>
+        <li><a href="#events" data-role="parent teacher admin"><i class="fa-solid fa-bullhorn"></i> Events</a></li>
+        <li><a href="#meetings" data-role="parent teacher admin"><i class="fa-solid fa-handshake"></i> Meetings</a></li>
+        <li><a href="#reports" data-role="teacher admin"><i class="fa-solid fa-chart-column"></i> Reports</a></li>
+        <li><a href="#" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+       <div class="nav-tools">
+    <span class="user-chip" id="user-chip"></span>
+    <button class="icon-btn" id="notif-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="notif-badge hidden" id="notif-badge">0</span></button>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+    </nav>
+
+    <main class="main-content">
+      <section id="dashboard" class="page"><h2>Dashboard</h2><div id="dashboard-content"></div></section>
+      <section id="parents" class="page"><h2>Parent Registration</h2><div id="parents-content"></div></section>
+      <section id="teachers" class="page"><h2>Teacher Registration</h2><div id="teachers-content"></div></section>
+      <section id="students" class="page"><h2>Student Profile</h2><div id="students-content"></div></section>
+      <section id="messages" class="page"><h2>Messages</h2><div id="messages-content"></div></section>
+      <section id="academic" class="page"><h2>Academic Progress</h2><div id="academic-content"></div></section>
+      <section id="attendance" class="page"><h2>Attendance</h2><div id="attendance-content"></div></section>
+      <section id="fees" class="page"><h2>Fee Management</h2><div id="fees-content"></div></section>
+      <section id="events" class="page"><h2>Events and Announcements</h2><div id="events-content"></div></section>
+      <section id="meetings" class="page"><h2>Meeting Scheduler</h2><div id="meetings-content"></div></section>
+      <section id="reports" class="page"><h2>Reports</h2><div id="reports-content"></div></section>
+    </main>
+  </div>
+
+  <!-- data.js must load before script.js so script.js can use the data -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
