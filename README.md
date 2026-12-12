@@ -5,8 +5,7 @@ Task link: https://www.freeinternships.in/blog/
 
 A frontend-only communication and collaboration platform for parents, teachers and school administrators, built with HTML, CSS and JavaScript. No database is used; data is stored in JavaScript arrays and saved in the browser's localStorage.
 
-Live website: <your GitHub Pages link>
-Demo video: <your YouTube link>
+Live website: https://shamitha2608.github.io/parent-teacher-portal/
 
 ## Features
 - Role-based login and registration (Parent, Teacher, Admin)
